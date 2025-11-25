@@ -69,7 +69,20 @@ def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     return bb_imgs, bb_accs
 
 
-
+def get_kk_imgs() -> dict[tuple[int, int], pg.Surface]:
+    """
+    """
+    kk_baseimg = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
+    kk_dict = {
+        (0 , -5): pg.transform.rotozoom(kk_baseimg,90,0.9),
+        (+5, -5): pg.transform.rotozoom(kk_baseimg,45,0.9),
+        (+5, 0): pg.transform.rotozoom(kk_baseimg,0,0.9),
+        (+5 , +5):pg.transform.rotozoom(kk_baseimg,-45,0.9),
+        (0 , +5): pg.transform.rotozoom(kk_baseimg,0,0.9),
+        (-5, +5): pg.transform.rotozoom(kk_baseimg,45,0),
+        (-5, 0): pg.transform.rotozoom(kk_baseimg,0,0.9),
+        (-5 , -5): pg.transform.rotozoom(kk_baseimg,-45,0.9)}
+    return kk_dict
 
 
 def main():
@@ -88,6 +101,7 @@ def main():
     bb_rct.center = random.randint(0,WIDTH),random.randint(0,HEIGHT)
     vx,vy = +5,+5
     bb_imgs, bb_accs = init_bb_imgs() #init_bb_img関数を呼び出す
+    kk_imgs = get_kk_imgs()
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: 
