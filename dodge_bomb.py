@@ -2,6 +2,7 @@ import os
 import random
 import sys
 import pygame as pg
+import time
 
 
 WIDTH, HEIGHT = 1100, 650
@@ -27,7 +28,30 @@ def check_bound(rect: pg.Rect) -> tuple[bool,bool]:
         tate= False 
     return yoko , tate
 
-
+def gameover(screen:pg.surface) -> None:
+     """
+     引数:screen
+     こうかとんが爆弾とぶつかったらGame Overの画面が表示される
+     """
+     gameover_surface= pg.Surface((WIDTH,HEIGHT))
+     pg.draw.rect(gameover_surface,(0,0,0),(0,0,WIDTH,HEIGHT))
+     gameover_surface.set_alpha(200)
+     fonto = pg.font.Font(None,80)
+     txt = fonto.render("Game Over",True,(255,255,255))
+     kk_cryimg = pg.transform.rotozoom(pg.image.load("fig/8.png"), 0, 0.8)
+     kk_cryrct= kk_cryimg.get_rect()
+     kk_cryrct.center = WIDTH/2-180, HEIGHT/2 
+     kk_cryrct2 = kk_cryimg.get_rect()
+     kk_cryrct2.center = WIDTH/2+180,HEIGHT/2
+     txt_rct = txt.get_rect()
+     txt_rct.center =WIDTH/2, HEIGHT/2
+     gameover_surface.blit(kk_cryimg,kk_cryrct)
+     gameover_surface.blit(kk_cryimg,kk_cryrct2)
+     gameover_surface.blit(txt,txt_rct)
+     screen.blit(gameover_surface,(0,0))
+     pg.display.update()
+     time.sleep(5)
+     
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
@@ -49,6 +73,7 @@ def main():
                 return
             
         if kk_rct.colliderect(bb_rct): #こうかとんと爆弾が衝突したら
+            gameover(screen)
             print("GAMEOVER")
             return
         screen.blit(bg_img, [0, 0]) 
