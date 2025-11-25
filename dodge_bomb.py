@@ -54,6 +54,7 @@ def gameover(screen:pg.surface) -> None:
      pg.display.update()
      time.sleep(5)
 
+
 def init_bb_imgs() -> tuple[list[pg.Surface], list[int]]:
     """
     引数: 爆弾Surfaceのリストと加速度のリスト
